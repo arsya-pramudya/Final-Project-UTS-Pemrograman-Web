@@ -1,17 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react'; // SAKLAR: Sudah ditambahkan useEffect di sini
 // Panggil / Import gambar lokal dari folder assets
 import expressImg from '../assets/express1.jpeg'; 
-import express2Img from '../assets/express2.jpeg'
-import karpetImg from '../assets/karpet1.jpeg'
-import karpet2Img from '../assets/karpet2.jpeg'
-import bajuImg from '../assets/baju.jpeg'
-import baju2Img from '../assets/baju2.jpeg'
-import bayiImg from '../assets/bayi.jpeg'
-import bayi2Img from '../assets/bayi2.jpeg'
-import jasImg from '../assets/jas.jpeg'
-import jas2Img from '../assets/jas2.jpeg'
-import sepatuImg from '../assets/sepatu.jpeg'
-import tasImg from '../assets/tas.jpeg'
+import express2Img from '../assets/express2.jpeg';
+import karpetImg from '../assets/karpet1.jpeg';
+import karpet2Img from '../assets/karpet2.jpeg';
+import bajuImg from '../assets/baju.jpeg';
+import baju2Img from '../assets/baju2.jpeg';
+import bayiImg from '../assets/bayi.jpeg';
+import bayi2Img from '../assets/bayi2.jpeg';
+import jasImg from '../assets/jas.jpeg';
+import jas2Img from '../assets/jas2.jpeg';
+import sepatuImg from '../assets/sepatu.jpeg';
+import tasImg from '../assets/tas.jpeg';
+import heroImg from '../assets/hero.png';
+
 
 export default function Layanan({ jenisLayanan }) {
   // State untuk menyimpan kata kunci pencarian/filter sesuai instruksi soal UTS
@@ -20,7 +22,38 @@ export default function Layanan({ jenisLayanan }) {
   // State untuk menyimpan id dari kartu yang sedang aktif menampilkan deskripsi
   const [activeId, setActiveId] = useState(null);
 
-  // Kumpulan data jenis layanan dengan gambar padanan yang spesifik (Nuansa Biru/Putih)
+
+  useEffect(() => {
+    // 1. Bukti Log Console Browser saat komponen pertama kali dimuat
+    console.log("KOMPONEN LAYANAN BERHASIL DIMUAT (BUKTI USEEFFECT JALAN)");
+
+    // 2. Bukti Simulasi Menyimpan Nama Aplikasi ke LocalStorage browser
+    localStorage.setItem('nama_aplikasi', 'WashUp Laundry - Platform UTS');
+  }, []); 
+const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulasi jeda waktu penarikan data dari server sejauh 2 detik
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  // SAKLAR: Tampilan Loading Indicator Tiruan
+  if (loading) {
+    return (
+      <div className="text-center my-5 py-5">
+        <div className="spinner-border text-primary" role="status"></div>
+        <h5 className="mt-2">Menghubungkan ke API WashUp Server...</h5>
+      </div>
+    );
+  }
+
+  // ... baris return kode JSX asli kartu laundry kamu diletakkan di bawah sini
+
+  // Kumpulan data jenis layanan dengan gambar padanan yang spesifik
   const daftarCardLayanan = [
     {
       id: 'layanan-express',
@@ -74,10 +107,6 @@ export default function Layanan({ jenisLayanan }) {
     }
   };
 
-  // ===================================================================
-  // PERBAIKAN LOGIKA: Ditambahkan toleransi lowercase & string kosong 
-  // agar mapping data tidak kosong saat komponen pertama kali dimuat
-  // ===================================================================
   const dataBerdasarkanNavigasi = !jenisLayanan || 
     jenisLayanan.toLowerCase() === 'layanan' || 
     jenisLayanan.toLowerCase() === 'all' || 
